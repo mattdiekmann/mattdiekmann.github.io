@@ -19,6 +19,8 @@ website:
             href: tidytuesday2.qmd
       - href: ethics.qmd
         text: Data Ethics
+      - href: project5.qmd
+        text: Traffic Stops
 
 format:
   html:

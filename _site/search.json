@@ -1,5 +1,54 @@
 [
   {
+    "objectID": "project5.html",
+    "href": "project5.html",
+    "title": "Traffic Stops and Search Outcomes in California",
+    "section": "",
+    "text": "In this project, I will explore how traffic stops have changed over time across Los Angeles, Oakland, and San Bernardino using data from the Stanford Open Policing Project (Pierson et al., 2020). I will first compare monthly vehicular stops across the three cities from 2014 to 2016. I will then take a closer look at Oakland to examine how the frequency of searches and the rate of contraband discovery have changed over time. The goal is to identify trends in policing practices and determine whether more frequent searches correspond with more successful outcomes.\n\n\nCode\nSELECT YEAR(date) AS year,\n       MONTH(date) AS month,\n       COUNT(*) AS stops\nFROM ca_oakland_2020_04_01\nWHERE type = 'vehicular'\n  AND date &gt;= '2014-01-01'\n  AND date &lt; '2017-01-01'\nGROUP BY year, month\nORDER BY year, month;\n\n\n\nDisplaying records 1 - 10\n\n\nyear\nmonth\nstops\n\n\n\n\n2014\n1\n1424\n\n\n2014\n2\n1757\n\n\n2014\n3\n1920\n\n\n2014\n4\n2181\n\n\n2014\n5\n1950\n\n\n2014\n6\n1728\n\n\n2014\n7\n2181\n\n\n2014\n8\n2267\n\n\n2014\n9\n2311\n\n\n2014\n10\n2221\n\n\n\n\n\n\n\nCode\nSELECT 'Los Angeles' AS city,\n       CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,\n       COUNT(*) AS stops\nFROM ca_los_angeles_2020_04_01\nWHERE type = 'vehicular'\n  AND date &gt;= '2014-01-01'\n  AND date &lt; '2017-01-01'\nGROUP BY month\n\nUNION ALL\n\nSELECT 'Oakland',\n       CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,\n       COUNT(*)\nFROM ca_oakland_2020_04_01\nWHERE type = 'vehicular'\n  AND date &gt;= '2014-01-01'\n  AND date &lt; '2017-01-01'\nGROUP BY month\n\nUNION ALL\n\nSELECT 'San Bernardino',\n       CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,\n       COUNT(*)\nFROM ca_san_bernardino_2020_04_01\nWHERE type = 'vehicular'\n  AND date &gt;= '2014-01-01'\n  AND date &lt; '2017-01-01'\nGROUP BY month\n\nORDER BY city, month;"
+  },
+  {
+    "objectID": "project5.html#introduction",
+    "href": "project5.html#introduction",
+    "title": "Traffic Stops and Search Outcomes in California",
+    "section": "",
+    "text": "In this project, I will explore how traffic stops have changed over time across Los Angeles, Oakland, and San Bernardino using data from the Stanford Open Policing Project (Pierson et al., 2020). I will first compare monthly vehicular stops across the three cities from 2014 to 2016. I will then take a closer look at Oakland to examine how the frequency of searches and the rate of contraband discovery have changed over time. The goal is to identify trends in policing practices and determine whether more frequent searches correspond with more successful outcomes.\n\n\nCode\nSELECT YEAR(date) AS year,\n       MONTH(date) AS month,\n       COUNT(*) AS stops\nFROM ca_oakland_2020_04_01\nWHERE type = 'vehicular'\n  AND date &gt;= '2014-01-01'\n  AND date &lt; '2017-01-01'\nGROUP BY year, month\nORDER BY year, month;\n\n\n\nDisplaying records 1 - 10\n\n\nyear\nmonth\nstops\n\n\n\n\n2014\n1\n1424\n\n\n2014\n2\n1757\n\n\n2014\n3\n1920\n\n\n2014\n4\n2181\n\n\n2014\n5\n1950\n\n\n2014\n6\n1728\n\n\n2014\n7\n2181\n\n\n2014\n8\n2267\n\n\n2014\n9\n2311\n\n\n2014\n10\n2221\n\n\n\n\n\n\n\nCode\nSELECT 'Los Angeles' AS city,\n       CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,\n       COUNT(*) AS stops\nFROM ca_los_angeles_2020_04_01\nWHERE type = 'vehicular'\n  AND date &gt;= '2014-01-01'\n  AND date &lt; '2017-01-01'\nGROUP BY month\n\nUNION ALL\n\nSELECT 'Oakland',\n       CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,\n       COUNT(*)\nFROM ca_oakland_2020_04_01\nWHERE type = 'vehicular'\n  AND date &gt;= '2014-01-01'\n  AND date &lt; '2017-01-01'\nGROUP BY month\n\nUNION ALL\n\nSELECT 'San Bernardino',\n       CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,\n       COUNT(*)\nFROM ca_san_bernardino_2020_04_01\nWHERE type = 'vehicular'\n  AND date &gt;= '2014-01-01'\n  AND date &lt; '2017-01-01'\nGROUP BY month\n\nORDER BY city, month;"
+  },
+  {
+    "objectID": "project5.html#plot-1-traffic-stops-across-three-california-cities",
+    "href": "project5.html#plot-1-traffic-stops-across-three-california-cities",
+    "title": "Traffic Stops and Search Outcomes in California",
+    "section": "Plot 1: Traffic Stops Across Three California Cities",
+    "text": "Plot 1: Traffic Stops Across Three California Cities\n\n\nCode\nlibrary(ggplot2)\n\nggplot(monthly_stops, aes(x = month, y = stops, color = city)) +\n  geom_line(\n  aes(group = interaction(city, month &gt;= as.Date(\"2016-01-01\") & city == \"Oakland\")),\n  linewidth = 0.9) +\n  geom_point(size = 1.5) +\n  facet_wrap(~city, scales = \"free_y\", ncol = 1) +\n  scale_x_date(date_breaks = \"6 months\", date_labels = \"%b %Y\") +\n  scale_y_continuous(labels = scales::comma) +\n  labs(\n    title = \"Traffic Stops Across Three California Cities\",\n    subtitle = \"Monthly recorded vehicular stops, 2014–2016\",\n    x = \"Date\",\n    y = \"Number of traffic stops\",\n    caption = \"Source: Stanford Open Policing Project\"\n  ) +\n  theme_minimal() +\n  theme(legend.position = \"none\")\n\n\n\n\n\n\n\n\n\nLos Angeles and San Bernardino both experienced a general decline in recorded traffic stops between 2014 and 2016, despite some month-to-month variation. Oakland followed a different pattern, reaching its highest recorded number of monthly stops in early 2016 before declining throughout the remainder of the year. Each city is displayed on a separate y-axis scale because of the large differences in the number of stops. Oakland has no recorded vehicular stops from October through December 2015, which is represented by a gap in the graph rather than zero stops."
+  },
+  {
+    "objectID": "project5.html#investigating-oaklands-data",
+    "href": "project5.html#investigating-oaklands-data",
+    "title": "Traffic Stops and Search Outcomes in California",
+    "section": "Investigating Oakland’s Data",
+    "text": "Investigating Oakland’s Data\n\n\nCode\nSELECT YEAR(date) AS year,\n       COUNT(*) AS total_searches,\n       COUNT(contraband_found) AS known_outcomes,\n       SUM(contraband_found) AS discoveries\nFROM ca_oakland_2020_04_01\nWHERE type = 'vehicular'\n  AND search_conducted = 1\nGROUP BY year\nORDER BY year;\n\n\n\n5 records\n\n\nyear\ntotal_searches\nknown_outcomes\ndiscoveries\n\n\n\n\n2013\n1461\n1461\n0\n\n\n2014\n3280\n3280\n0\n\n\n2015\n3395\n3395\n0\n\n\n2016\n7197\n7197\n2568\n\n\n2017\n8312\n8312\n1763\n\n\n\n\n\nOf the three cities, Oakland was the only one with data on searches and contraband discovery. When exploring this data, I found that no contraband discoveries were recorded between 2013 and 2015, despite thousands of searches being conducted. This may indicate an inconsistency in data collection or reporting, so I restricted the following analysis to 2016 and 2017.\n\n\nCode\nSELECT CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,\n       COUNT(*) AS total_stops,\n       SUM(search_conducted) AS total_searches,\n       SUM(contraband_found) AS contraband_discoveries,\n       100.0 * AVG(search_conducted) AS search_rate,\n       100.0 * AVG(CASE\n           WHEN search_conducted = 1 THEN contraband_found\n       END) AS discovery_rate\nFROM ca_oakland_2020_04_01\nWHERE type = 'vehicular'\n  AND date &gt;= '2016-01-01'\n  AND date &lt; '2018-01-01'\nGROUP BY month\nORDER BY month;"
+  },
+  {
+    "objectID": "project5.html#plot-2-searches-and-contraband-discovery-in-oakland",
+    "href": "project5.html#plot-2-searches-and-contraband-discovery-in-oakland",
+    "title": "Traffic Stops and Search Outcomes in California",
+    "section": "Plot 2: Searches and Contraband Discovery in Oakland",
+    "text": "Plot 2: Searches and Contraband Discovery in Oakland\n\n\nCode\nggplot(oakland_searches, aes(x = month)) +\n  geom_line(aes(y = search_rate, color = \"Search rate\"),\n            linewidth = 0.9) +\n  geom_line(aes(y = discovery_rate, color = \"Contraband discovery rate\"),\n            linewidth = 0.9) +\n  scale_color_manual(values = c(\n    \"Search rate\" = \"steelblue\",\n    \"Contraband discovery rate\" = \"darkorange\"\n  )) +\n  scale_x_date(date_breaks = \"6 months\", date_labels = \"%b %Y\") +\n  scale_y_continuous(labels = scales::label_percent(scale = 1)) +\n  labs(\n    title = \"Searches and Contraband Discovery in Oakland\",\n    subtitle = \"Monthly rates for vehicular stops, 2016–2017\",\n    x = \"Date\",\n    y = \"Percentage\",\n    color = NULL,\n    caption = \"Source: Stanford Open Policing Project\"\n  ) +\n  theme_minimal() +\n  theme(legend.position = \"bottom\")\n\n\n\n\n\n\n\n\n\nAn interesting trend emerges when comparing Oakland’s search and contraband discovery rates. While the percentage of traffic stops resulting in a search generally increased, the percentage of searches uncovering contraband decreased. From 2016 to 2017, the number of searches increased from 7,197 to 8,312, while the contraband discovery rate decreased from 35.7% to 21.2%. Although the data cannot explain why this occurred, more frequent searches did not correspond with more successful outcomes."
+  },
+  {
+    "objectID": "project5.html#conclusion",
+    "href": "project5.html#conclusion",
+    "title": "Traffic Stops and Search Outcomes in California",
+    "section": "Conclusion",
+    "text": "Conclusion\nThrough SQL, I was able to compare traffic stop patterns across three California cities and further investigate search outcomes in Oakland. While recorded traffic stops generally declined across the three cities over the selected period, Oakland experienced an increase in search frequency alongside a decrease in contraband discovery rates during 2016 and 2017. This project also highlighted the importance of investigating missing and potentially inconsistent data before drawing conclusions. Although these findings reveal interesting trends in policing practices, further research would be needed to understand what caused them."
+  },
+  {
+    "objectID": "project5.html#references",
+    "href": "project5.html#references",
+    "title": "Traffic Stops and Search Outcomes in California",
+    "section": "References",
+    "text": "References\nPierson, E., Simoiu, C., Overgoor, J., et al. (2020). A large-scale analysis of racial disparities in police stops across the United States. Nature Human Behaviour, 4, 736–745. https://doi.org/10.1038/s41562-020-0858-1\nData source: Stanford Open Policing Project."
+  },
+  {
     "objectID": "hothand.html",
     "href": "hothand.html",
     "title": "Is the Hot Hand Real? Stephen Curry’s 2014–15 MVP Season",
@@ -224,27 +273,6 @@
     "text": "Data Source\nThe dataset comes from the public GitHub repository AlfonsoCabello/SharkTank, specifically the shark_tank.csv file.\nThe repository contains structured information about pitches from the first six seasons of the television show Shark Tank, including startup descriptions, product categories, deal outcomes, and investment details."
   },
   {
-    "objectID": "index.html",
-    "href": "index.html",
-    "title": "About Me",
-    "section": "",
-    "text": "Hello! I’m Matthew Diekmann, junior math major at Pomona College.\nWelcome to my website!\nThis website was created for my Foundations of Data Science course and includes a variety of projects."
-  },
-  {
-    "objectID": "index.html#what-youll-find-here",
-    "href": "index.html#what-youll-find-here",
-    "title": "About Me",
-    "section": "What you’ll find here",
-    "text": "What you’ll find here\nThe Shark Tank tab has a text analysis of 415 Shark Tank pitches, attempting to discover trends for which types of products and pitches earn deals. The Data Viz menu contains two TidyTuesday analyses that use R to explore and visualize different datasets. The Hot Hand tab contains my analysis of Steph Curry’s first MVP season, looking for evidence of the hot hand phenomenon. The Data Ethics tab explores bias in healthcare algorithms, specifically how using predicted healthcare spending to allocate medical care can contribute to racial and socioeconomic disparities."
-  },
-  {
-    "objectID": "index.html#github",
-    "href": "index.html#github",
-    "title": "About Me",
-    "section": "GitHub",
-    "text": "GitHub\nThe code used to create this website is available on GitHub.\nView the GitHub repository"
-  },
-  {
     "objectID": "ethics.html",
     "href": "ethics.html",
     "title": "Data Ethics: Bias in Healthcare Algorithms",
@@ -278,5 +306,26 @@
     "title": "Data Ethics: Bias in Healthcare Algorithms",
     "section": "References",
     "text": "References\nObermeyer, Z., Powers, B., Vogeli, C., & Mullainathan, S. (2019). Dissecting racial bias in an algorithm used to manage the health of populations. Science, 366(6464), 447–453. https://doi.org/10.1126/science.aax2342\nLedford, H. (2019). Millions of black people affected by racial bias in health-care algorithms. Nature, 574, 608–609. https://doi.org/10.1038/d41586-019-03228-6"
+  },
+  {
+    "objectID": "index.html",
+    "href": "index.html",
+    "title": "About Me",
+    "section": "",
+    "text": "Hello! I’m Matthew Diekmann, junior math major at Pomona College.\nWelcome to my website!\nThis website was created for my Foundations of Data Science course and includes a variety of projects."
+  },
+  {
+    "objectID": "index.html#what-youll-find-here",
+    "href": "index.html#what-youll-find-here",
+    "title": "About Me",
+    "section": "What you’ll find here",
+    "text": "What you’ll find here\nThe Shark Tank tab has a text analysis of 415 Shark Tank pitches, attempting to discover trends for which types of products and pitches earn deals. The Data Viz menu contains two TidyTuesday analyses that use R to explore and visualize different datasets. The Hot Hand tab contains my analysis of Steph Curry’s first MVP season, looking for evidence of the hot hand phenomenon. The Data Ethics tab explores bias in healthcare algorithms, specifically how using predicted healthcare spending to allocate medical care can contribute to racial and socioeconomic disparities. In Traffic Stops, I use SQL to investigate changes in traffic stops across three California cities and explore the relationship between search frequency and contraband discovery in Oakland."
+  },
+  {
+    "objectID": "index.html#github",
+    "href": "index.html#github",
+    "title": "About Me",
+    "section": "GitHub",
+    "text": "GitHub\nThe code used to create this website is available on GitHub.\nView the GitHub repository"
   }
 ]
