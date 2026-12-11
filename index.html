@@ -102,10 +102,21 @@ ul.task-list li input[type="checkbox"] {
     <a class="nav-link" href="./sharktank.html"> 
 <span class="menu-text">Shark Tank</span></a>
   </li>  
-  <li class="nav-item">
-    <a class="nav-link" href="./hothand.html"> 
-<span class="menu-text">Hot Hand</span></a>
+  <li class="nav-item dropdown ">
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-hot-hand" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Hot Hand</span>
+    </a>
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-hot-hand">    
+        <li>
+    <a class="dropdown-item" href="./hothand.html">
+ <span class="dropdown-text">Analysis</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./hothand-pres.html">
+ <span class="dropdown-text">Presentation</span></a>
+  </li>  
+    </ul>
+  </li>
   <li class="nav-item dropdown ">
     <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
  <span class="menu-text">Data Viz</span>
@@ -126,7 +137,7 @@ ul.task-list li input[type="checkbox"] {
 <span class="menu-text">Data Ethics</span></a>
   </li>  
   <li class="nav-item">
-    <a class="nav-link" href="./project5.html"> 
+    <a class="nav-link" href="./trafficstops.html"> 
 <span class="menu-text">Traffic Stops</span></a>
   </li>  
 </ul>
@@ -164,7 +175,7 @@ ul.task-list li input[type="checkbox"] {
 
 <p>Hello! I’m Matthew Diekmann, junior math major at Pomona College.</p>
 <p>Welcome to my website!</p>
-<p>This website was created for my Foundations of Data Science course and includes a variety of projects.</p>
+<p>This website was originally created for my Foundations of Data Science course and includes a variety of projects.</p>
 <section id="what-youll-find-here" class="level2">
 <h2 data-anchor-id="what-youll-find-here">What you’ll find here</h2>
 <p>The <strong>Shark Tank</strong> tab has a text analysis of 415 <em>Shark Tank</em> pitches, attempting to discover trends for which types of products and pitches earn deals. The <strong>Data Viz</strong> menu contains two TidyTuesday analyses that use R to explore and visualize different datasets. The <strong>Hot Hand</strong> tab contains my analysis of Steph Curry’s first MVP season, looking for evidence of the hot hand phenomenon. The <strong>Data Ethics</strong> tab explores bias in healthcare algorithms, specifically how using predicted healthcare spending to allocate medical care can contribute to racial and socioeconomic disparities. In <strong>Traffic Stops</strong>, I use SQL to investigate changes in traffic stops across three California cities and explore the relationship between search frequency and contraband discovery in Oakland.</p>

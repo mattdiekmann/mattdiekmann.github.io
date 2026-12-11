@@ -1,8 +1,12 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://mattdiekmann.github.io/hothand.html</loc>
-    <lastmod>2026-11-06T01:37:03.669Z</lastmod>
+    <loc>https://mattdiekmann.github.io/trafficstops.html</loc>
+    <lastmod>2026-12-11T05:21:05.319Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mattdiekmann.github.io/hothand-pres.html</loc>
+    <lastmod>2026-12-11T05:27:54.843Z</lastmod>
   </url>
   <url>
     <loc>https://mattdiekmann.github.io/ethics.html</loc>
@@ -26,6 +30,10 @@
   </url>
   <url>
     <loc>https://mattdiekmann.github.io/index.html</loc>
-    <lastmod>2026-12-05T06:14:22.986Z</lastmod>
+    <lastmod>2026-12-11T05:34:30.288Z</lastmod>
+  </url>
+  <url>
+    <loc>https://mattdiekmann.github.io/hothand.html</loc>
+    <lastmod>2026-12-11T05:15:27.429Z</lastmod>
   </url>
 </urlset>
