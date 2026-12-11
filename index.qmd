@@ -9,7 +9,7 @@ Hello! I'm Matthew Diekmann, junior math major at Pomona College.
 
 Welcome to my website!
 
-This website was created for my Foundations of Data Science course and includes a variety of projects.
+This website was originally created for my Foundations of Data Science course and includes a variety of projects.
 
 ## What you'll find here
 

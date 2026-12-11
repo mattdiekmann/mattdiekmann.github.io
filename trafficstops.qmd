@@ -1,0 +1,193 @@
+---
+title: "Traffic Stops and Search Outcomes in California"
+author: "Matthew Diekmann"
+format:
+  html:
+    toc: true
+    toc-location: right
+    toc-depth: 3
+    code-fold: true
+execute:
+  warning: false
+  message: false
+  error: false
+---
+```{r}
+#| label: database-connection
+#| echo: false
+
+Sys.setenv(MARIADB_TLS_DISABLE_PEER_VERIFICATION = 1)
+
+con_traffic <- DBI::dbConnect(
+  RMariaDB::MariaDB(),
+  dbname = "traffic",
+  host = Sys.getenv("TRAFFIC_HOST"),
+  user = Sys.getenv("TRAFFIC_USER"),
+  password = Sys.getenv("TRAFFIC_PWD")
+)
+```
+
+## Introduction
+
+In this project, I will explore how traffic stops have changed over time across Los Angeles, Oakland, and San Bernardino using data from the Stanford Open Policing Project (Pierson et al., 2020). I will first compare monthly vehicular stops across the three cities from 2014 to 2016. I will then take a closer look at Oakland to examine how the frequency of searches and the rate of contraband discovery have changed over time. The goal is to identify trends in policing practices and determine whether more frequent searches correspond with more successful outcomes.
+
+```{sql}
+--| connection: con_traffic
+--| max.print: 10
+--| results: hide
+
+SELECT YEAR(date) AS year,
+       MONTH(date) AS month,
+       COUNT(*) AS stops
+FROM ca_oakland_2020_04_01
+WHERE type = 'vehicular'
+  AND date >= '2014-01-01'
+  AND date < '2017-01-01'
+GROUP BY year, month
+ORDER BY year, month;
+```
+
+```{sql}
+--| connection: con_traffic
+--| output.var: monthly_stops
+
+SELECT 'Los Angeles' AS city,
+       CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,
+       COUNT(*) AS stops
+FROM ca_los_angeles_2020_04_01
+WHERE type = 'vehicular'
+  AND date >= '2014-01-01'
+  AND date < '2017-01-01'
+GROUP BY month
+
+UNION ALL
+
+SELECT 'Oakland',
+       CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,
+       COUNT(*)
+FROM ca_oakland_2020_04_01
+WHERE type = 'vehicular'
+  AND date >= '2014-01-01'
+  AND date < '2017-01-01'
+GROUP BY month
+
+UNION ALL
+
+SELECT 'San Bernardino',
+       CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,
+       COUNT(*)
+FROM ca_san_bernardino_2020_04_01
+WHERE type = 'vehicular'
+  AND date >= '2014-01-01'
+  AND date < '2017-01-01'
+GROUP BY month
+
+ORDER BY city, month;
+```
+
+## Plot 1: Traffic Stops Across Three California Cities
+```{r}
+library(ggplot2)
+
+ggplot(monthly_stops, aes(x = month, y = stops, color = city)) +
+  geom_line(
+  aes(group = interaction(city, month >= as.Date("2016-01-01") & city == "Oakland")),
+  linewidth = 0.9) +
+  geom_point(size = 1.5) +
+  facet_wrap(~city, scales = "free_y", ncol = 1) +
+  scale_x_date(date_breaks = "6 months", date_labels = "%b %Y") +
+  scale_y_continuous(labels = scales::comma) +
+  labs(
+    title = "Traffic Stops Across Three California Cities",
+    subtitle = "Monthly recorded vehicular stops, 2014–2016",
+    x = "Date",
+    y = "Number of traffic stops",
+    caption = "Source: Stanford Open Policing Project"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "none")
+```
+
+Los Angeles and San Bernardino both experienced a general decline in recorded traffic stops between 2014 and 2016, despite some month-to-month variation. Oakland followed a different pattern, reaching its highest recorded number of monthly stops in early 2016 before declining throughout the remainder of the year. Each city is displayed on a separate y-axis scale because of the large differences in the number of stops. Oakland has no recorded vehicular stops from October through December 2015, which is represented by a gap in the graph rather than zero stops.
+
+## Investigating Oakland's Data
+
+```{sql}
+--| connection: con_traffic
+
+SELECT YEAR(date) AS year,
+       COUNT(*) AS total_searches,
+       COUNT(contraband_found) AS known_outcomes,
+       SUM(contraband_found) AS discoveries
+FROM ca_oakland_2020_04_01
+WHERE type = 'vehicular'
+  AND search_conducted = 1
+GROUP BY year
+ORDER BY year;
+```
+
+Of the three cities, Oakland was the only one with data on searches and contraband discovery. When exploring this data, I found that no contraband discoveries were recorded between 2013 and 2015, despite thousands of searches being conducted. This may indicate an inconsistency in data collection or reporting, so I restricted the following analysis to 2016 and 2017.
+
+```{sql}
+--| connection: con_traffic
+--| output.var: oakland_searches
+
+SELECT CAST(DATE_FORMAT(date, '%Y-%m-01') AS DATE) AS month,
+       COUNT(*) AS total_stops,
+       SUM(search_conducted) AS total_searches,
+       SUM(contraband_found) AS contraband_discoveries,
+       100.0 * AVG(search_conducted) AS search_rate,
+       100.0 * AVG(CASE
+           WHEN search_conducted = 1 THEN contraband_found
+       END) AS discovery_rate
+FROM ca_oakland_2020_04_01
+WHERE type = 'vehicular'
+  AND date >= '2016-01-01'
+  AND date < '2018-01-01'
+GROUP BY month
+ORDER BY month;
+```
+
+## Plot 2: Searches and Contraband Discovery in Oakland
+
+```{r}
+ggplot(oakland_searches, aes(x = month)) +
+  geom_line(aes(y = search_rate, color = "Search rate"),
+            linewidth = 0.9) +
+  geom_line(aes(y = discovery_rate, color = "Contraband discovery rate"),
+            linewidth = 0.9) +
+  scale_color_manual(values = c(
+    "Search rate" = "steelblue",
+    "Contraband discovery rate" = "darkorange"
+  )) +
+  scale_x_date(date_breaks = "6 months", date_labels = "%b %Y") +
+  scale_y_continuous(labels = scales::label_percent(scale = 1)) +
+  labs(
+    title = "Searches and Contraband Discovery in Oakland",
+    subtitle = "Monthly rates for vehicular stops, 2016–2017",
+    x = "Date",
+    y = "Percentage",
+    color = NULL,
+    caption = "Source: Stanford Open Policing Project"
+  ) +
+  theme_minimal() +
+  theme(legend.position = "bottom")
+```
+
+An interesting trend emerges when comparing Oakland's search and contraband discovery rates. While the percentage of traffic stops resulting in a search generally increased, the percentage of searches uncovering contraband decreased. From 2016 to 2017, the number of searches increased from 7,197 to 8,312, while the contraband discovery rate decreased from 35.7% to 21.2%. Although the data cannot explain why this occurred, more frequent searches did not correspond with more successful outcomes.
+
+## Conclusion
+
+Through SQL, I was able to compare traffic stop patterns across three California cities and further investigate search outcomes in Oakland. While recorded traffic stops generally declined across the three cities over the selected period, Oakland experienced an increase in search frequency alongside a decrease in contraband discovery rates during 2016 and 2017. This project also highlighted the importance of investigating missing and potentially inconsistent data before drawing conclusions. Although these findings reveal interesting trends in policing practices, further research would be needed to understand what caused them.
+
+```{r}
+#| include: false
+
+DBI::dbDisconnect(con_traffic)
+```
+
+## References
+
+Pierson, E., Simoiu, C., Overgoor, J., et al. (2020). A large-scale analysis of racial disparities in police stops across the United States. Nature Human Behaviour, 4, 736–745. https://doi.org/10.1038/s41562-020-0858-1
+
+Data source: [Stanford Open Policing Project](https://openpolicing.stanford.edu/data/).

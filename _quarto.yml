@@ -10,7 +10,11 @@ website:
       - text: "Shark Tank"
         href: sharktank.qmd
       - text: "Hot Hand"
-        href: hothand.qmd
+        menu:
+          - href: hothand.qmd
+            text: Analysis
+          - href: hothand-pres.qmd
+            text: Presentation
       - text: "Data Viz"
         menu:
           - text: "TidyTuesday 1"
@@ -19,7 +23,7 @@ website:
             href: tidytuesday2.qmd
       - href: ethics.qmd
         text: Data Ethics
-      - href: project5.qmd
+      - href: trafficstops.qmd
         text: Traffic Stops
 
 format:
