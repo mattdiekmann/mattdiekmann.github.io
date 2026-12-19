@@ -117,20 +117,24 @@ ul.task-list li input[type="checkbox"] {
     <a class="dropdown-item" href="./hothand-pres.html">
  <span class="dropdown-text">Presentation</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./hothand-threes.html">
+ <span class="dropdown-text">Three-Point Analysis</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Data Viz</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-visualization" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Visualization</span>
     </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-data-viz">    
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-data-visualization">    
         <li>
     <a class="dropdown-item" href="./tidytuesday1.html">
- <span class="dropdown-text">TidyTuesday 1</span></a>
+ <span class="dropdown-text">Billboard Hot 100</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./tidytuesday2.html">
- <span class="dropdown-text">TidyTuesday 2</span></a>
+ <span class="dropdown-text">NCAA March Madness</span></a>
   </li>  
     </ul>
   </li>
@@ -203,15 +207,15 @@ ul.task-list li input[type="checkbox"] {
 <section id="background" class="level2">
 <h2 class="anchored" data-anchor-id="background">Background</h2>
 <p>One of the main purposes of predictive algorithms in healthcare is to help determine which patients need additional care. Since hospitals have limited resources, it makes sense to use data to identify patients who are most at risk. However, an interesting ethical dilemma arises when the variable being predicted does not accurately represent what we are actually interested in.</p>
-<p>In a 2019 study, Obermeyer and his colleagues examined a widely used healthcare algorithm that predicted how much money a patient would spend on healthcare in the future. The assumption was that patients who were sicker would generally spend more money on healthcare and therefore be assigned a higher risk score.</p>
-<p>The problem with this assumption is that not everyone has equal access to healthcare. Two patients could be equally sick, but one might spend considerably less money because they cannot afford frequent doctor visits or treatment. As a result, the algorithm might assign that patient a lower risk score despite their need for additional care.</p>
-<p>The researchers found that Black patients were generally sicker than White patients with the same risk score. The researchers estimated that correcting this bias would increase the percentage of Black patients selected for additional care from 17.7% to 46.5%.</p>
+<p>In a 2019 study, Obermeyer et al.&nbsp;(2019) examined a widely used healthcare algorithm developed by Optum (Ledford, 2019). The algorithm predicted how much money a patient would spend on healthcare over the following year. The underlying assumption was that patients who were sicker would generally have higher medical expenses and therefore receive higher risk scores.</p>
+<p>The problem with this assumption is that not everyone has equal access to healthcare. Two patients could be equally sick, but one might spend considerably less money because they cannot afford frequent doctor visits or treatment. As a result, the algorithm might assign that patient a lower risk score despite their need for additional care(Obermeyer et al., 2019).</p>
+<p>The researchers found that Black patients were generally sicker than White patients with the same risk score. They estimated that correcting this bias would increase the proportion of Black patients among those automatically selected for additional care from 17.7% to 46.5% (Obermeyer et al., 2019).</p>
 </section>
 <section id="ethical-considerations" class="level2">
 <h2 class="anchored" data-anchor-id="ethical-considerations">Ethical Considerations</h2>
 <section id="choice-of-variables" class="level3">
 <h3 class="anchored" data-anchor-id="choice-of-variables">Choice of Variables</h3>
-<p>From a statistical perspective, I think the most interesting part of this example is the choice of response variable. The algorithm was designed to predict healthcare spending, when the information that healthcare providers really wanted was how much care a patient needed. While these two variables are certainly related, they are not interchangeable. A model could be extremely accurate in predicting healthcare costs while still doing a poor job of identifying which patients are the sickest. This demonstrates the importance of clearly identifying the objective of a data science project before developing a model.</p>
+<p>From a statistical perspective, I think the most interesting part of this example is the choice of response variable. The algorithm was designed to predict healthcare spending, when the information that healthcare providers really wanted was how much care a patient needed (Obermeyer et al., 2019). While these two variables are certainly related, they are not interchangeable. A model could be extremely accurate in predicting healthcare costs while still doing a poor job of identifying which patients are the sickest. This demonstrates the importance of clearly identifying the objective of a data science project before developing a model.</p>
 </section>
 <section id="racial-and-socioeconomic-bias" class="level3">
 <h3 class="anchored" data-anchor-id="racial-and-socioeconomic-bias">Racial and Socioeconomic Bias</h3>
@@ -219,17 +223,18 @@ ul.task-list li input[type="checkbox"] {
 </section>
 <section id="transparency" class="level3">
 <h3 class="anchored" data-anchor-id="transparency">Transparency</h3>
-<p>Another issue is whether the people using the algorithm fully understand what it is predicting. If a doctor is given a patient’s risk score, they might reasonably assume that a higher score means the patient is in worse health. In this case, however, a higher score actually represents higher predicted healthcare spending. I think it is the responsibility of the data scientists developing these algorithms to clearly communicate what their models are measuring and where their limitations lie. This is especially important when the results are being used to make decisions that directly affect people’s lives.</p>
+<p>In the healthcare system examined by Obermeyer et al.&nbsp;(2019), patients with risk scores above the 97th percentile were automatically identified for enrollment in a care management program. Patients with scores above the 55th percentile who were not automatically selected were referred to their primary care physicians, who received additional information and were asked to determine whether the patient would benefit from enrollment.</p>
+<p>Another issue is whether the people using the algorithm fully understand what it is predicting. If a doctor is given a patient’s risk score, they might reasonably assume that a higher score means the patient is in worse health. In this case, however, a higher score actually represents higher predicted healthcare spending. I think it is the responsibility of the data scientists developing these algorithms to clearly communicate what their models are measuring and where their limitations lie. This is especially important when the results are being used to make decisions that directly affect people’s lives. Although the study does not establish how well individual physicians understood the model’s underlying predictions, it raises important questions about how those predictions were communicated to them.</p>
 </section>
 <section id="being-open-to-changing-methods" class="level3">
 <h3 class="anchored" data-anchor-id="being-open-to-changing-methods">Being Open to Changing Methods</h3>
-<p>One positive aspect of this example is that the company was willing to address the problem once it was identified. According to Ledford (2019), in an article published in <em>Nature</em>, Optum, the company behind the algorithm, replicated the researchers’ findings and worked with them to explore ways of reducing the bias. This relates to the Data Values and Principles manifesto’s emphasis on being open to changing methods and conclusions in response to new knowledge. While it would have been better to identify the issue before the algorithm was widely used, the company’s willingness to reconsider its approach was an important step.</p>
+<p>One positive aspect of this example is that the company was willing to address the problem once it was identified. According to Ledford (2019), Optum independently replicated the researchers’ findings and worked with them to explore ways of reducing the bias. This relates to the Data Values and Principles manifesto’s emphasis on being open to changing methods and conclusions in response to new knowledge. While it would have been better to identify the issue before the algorithm was widely used, the company’s willingness to reconsider its approach was an important step.</p>
 </section>
 </section>
 <section id="why-it-matters" class="level2">
 <h2 class="anchored" data-anchor-id="why-it-matters">Why It Matters</h2>
 <p>I think this example is particularly interesting because the algorithm was not necessarily bad at making predictions. Rather, the problem was what it was being asked to predict in the first place.</p>
-<p>Healthcare organizations benefit from being able to identify patients who are likely to have high medical expenses, potentially allowing them to reduce future costs. However, patients who already have limited access to healthcare may be overlooked by this approach, which could further contribute to existing inequalities.</p>
+<p>Healthcare organizations benefit from being able to identify patients who are likely to have high medical expenses, potentially allowing them to reduce future costs. However, patients who already have limited access to healthcare may be overlooked by this approach, which could further contribute to existing inequalities. From a business perspective, predicting medical expenses is useful because it allows healthcare organizations to identify potential opportunities to reduce future costs. However, this financial objective is not necessarily aligned with identifying the patients who have the greatest medical needs.</p>
 <p>I do not think it is necessary to assume that the developers intended to discriminate against any particular group. The financial incentives of healthcare organizations help explain why spending was a useful variable to predict, but that does not mean it was the most ethical variable to use when distributing care.</p>
 <p>Ultimately, this example demonstrates that evaluating a model based solely on its predictive accuracy is not enough. As data scientists, we also need to consider whether we are asking the right questions, whether our variables accurately represent what we want to measure, and who might be negatively affected by the decisions made using our models.</p>
 </section>
@@ -315,7 +320,7 @@ ul.task-list li input[type="checkbox"] {
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/mattdiekmann\.github\.io\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }

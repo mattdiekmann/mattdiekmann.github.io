@@ -154,20 +154,24 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
     <a class="dropdown-item" href="./hothand-pres.html">
  <span class="dropdown-text">Presentation</span></a>
   </li>  
+        <li>
+    <a class="dropdown-item" href="./hothand-threes.html">
+ <span class="dropdown-text">Three-Point Analysis</span></a>
+  </li>  
     </ul>
   </li>
   <li class="nav-item dropdown ">
-    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-viz" role="link" data-bs-toggle="dropdown" aria-expanded="false">
- <span class="menu-text">Data Viz</span>
+    <a class="nav-link dropdown-toggle" href="#" id="nav-menu-data-visualization" role="link" data-bs-toggle="dropdown" aria-expanded="false">
+ <span class="menu-text">Data Visualization</span>
     </a>
-    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-data-viz">    
+    <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="nav-menu-data-visualization">    
         <li>
     <a class="dropdown-item" href="./tidytuesday1.html">
- <span class="dropdown-text">TidyTuesday 1</span></a>
+ <span class="dropdown-text">Billboard Hot 100</span></a>
   </li>  
         <li>
     <a class="dropdown-item" href="./tidytuesday2.html">
- <span class="dropdown-text">TidyTuesday 2</span></a>
+ <span class="dropdown-text">NCAA March Madness</span></a>
   </li>  
     </ul>
   </li>
@@ -260,10 +264,52 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-08-26/billboard.csv"</span></span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>)</span>
 <span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a></span>
-<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>topics <span class="ot">&lt;-</span> readr<span class="sc">::</span><span class="fu">read_csv</span>(</span>
-<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="st">"https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2025/2025-08-26/topics.csv"</span></span>
-<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a>billboard <span class="sc">|&gt;</span></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(date, length_sec, cdr_genre) <span class="sc">|&gt;</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  <span class="fu">slice_head</span>(<span class="at">n =</span> <span class="dv">5</span>) <span class="sc">|&gt;</span></span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a>  knitr<span class="sc">::</span><span class="fu">kable</span>(</span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>    <span class="at">caption =</span> <span class="st">"Example observations from the Billboard dataset."</span></span>
+<span id="cb1-12"><a href="#cb1-12" aria-hidden="true" tabindex="-1"></a>  )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
+<div class="cell-output-display">
+<table class="caption-top table table-sm table-striped small">
+<caption>Example observations from the Billboard dataset.</caption>
+<thead>
+<tr class="header">
+<th style="text-align: left;">date</th>
+<th style="text-align: right;">length_sec</th>
+<th style="text-align: left;">cdr_genre</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">1958-08-04</td>
+<td style="text-align: right;">154</td>
+<td style="text-align: left;">Pop;Rock</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1958-08-18</td>
+<td style="text-align: right;">219</td>
+<td style="text-align: left;">Pop</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1958-08-25</td>
+<td style="text-align: right;">163</td>
+<td style="text-align: left;">Rock</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">1958-09-29</td>
+<td style="text-align: right;">156</td>
+<td style="text-align: left;">Pop</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">1958-11-10</td>
+<td style="text-align: right;">134</td>
+<td style="text-align: left;">Pop</td>
+</tr>
+</tbody>
+</table>
+</div>
 </div>
 </section>
 <section id="have-number-one-songs-gotten-shorter" class="level2">
@@ -294,9 +340,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb2-20"><a href="#cb2-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="tidytuesday1_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="tidytuesday1_files/figure-html/unnamed-chunk-2-1.png" class="img-fluid figure-img" alt="Scatterplot of song lengths by year, showing an increase during parts of the late 20th century followed by a decline in more recent years." width="672"></p>
+<figcaption>Length of Billboard Hot 100 number-one songs over time, with a LOESS trend line.</figcaption>
 </figure>
 </div>
 </div>
@@ -331,9 +378,10 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <span id="cb3-20"><a href="#cb3-20" aria-hidden="true" tabindex="-1"></a>  <span class="fu">theme_minimal</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 <div class="cell-output-display">
-<div>
+<div class="quarto-figure quarto-figure-center">
 <figure class="figure">
-<p><img src="tidytuesday1_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" width="672"></p>
+<p><img src="tidytuesday1_files/figure-html/unnamed-chunk-3-1.png" class="img-fluid figure-img" alt="Horizontal bar chart ranking the ten most frequently represented genres among Billboard Hot 100 number-one songs." width="672"></p>
+<figcaption>The ten genres with the most Billboard Hot 100 number-one songs in the dataset.</figcaption>
 </figure>
 </div>
 </div>
@@ -343,10 +391,9 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <section id="sources" class="level2">
 <h2 class="anchored" data-anchor-id="sources">Sources</h2>
 <p><strong>TidyTuesday:</strong><br>
-<a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-08-26">TidyTuesday — Billboard Hot 100 Number Ones</a></p>
+R4DS Online Learning Community. (2025, August 26). <a href="https://github.com/rfordatascience/tidytuesday/tree/main/data/2025/2025-08-26">Billboard Hot 100 Number Ones</a>. TidyTuesday. GitHub.</p>
 <p><strong>Original data:</strong><br>
-Dalla Riva, Chris. <em>Billboard Hot 100 Number Ones Database</em>.<br>
-<a href="https://docs.google.com/spreadsheets/d/1j1AUgtMnjpFTz54UdXgCKZ1i4bNxFjf01ImJ-BqBEt0/edit">Billboard Hot 100 Number Ones Database</a></p>
+Dalla Riva, Chris. <a href="https://docs.google.com/spreadsheets/d/1j1AUgtMnjpFTz54UdXgCKZ1i4bNxFjf01ImJ-BqBEt0/edit"><em>Billboard Hot 100 Number Ones Database</em></a>.</p>
 
 
 </section>
@@ -425,7 +472,7 @@ Dalla Riva, Chris. <em>Billboard Hot 100 Number Ones Database</em>.<br>
     }
       var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
       var mailtoRegex = new RegExp(/^mailto:/);
-        var filterRegex = new RegExp("https:\/\/mattdiekmann\.github\.io\/");
+        var filterRegex = new RegExp('/' + window.location.host + '/');
       var isInternal = (href) => {
           return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
