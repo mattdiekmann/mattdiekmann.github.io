@@ -15,12 +15,14 @@ website:
             text: Analysis
           - href: hothand-pres.qmd
             text: Presentation
-      - text: "Data Viz"
+          - href: hothand-threes.qmd
+            text: Three-Point Analysis
+      - text: "Data Visualization"
         menu:
-          - text: "TidyTuesday 1"
-            href: tidytuesday1.qmd
-          - text: "TidyTuesday 2"
-            href: tidytuesday2.qmd
+          - href: tidytuesday1.qmd
+            text: Billboard Hot 100
+          - href: tidytuesday2.qmd
+            text: NCAA March Madness
       - href: ethics.qmd
         text: Data Ethics
       - href: trafficstops.qmd

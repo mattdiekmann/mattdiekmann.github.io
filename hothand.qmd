@@ -289,6 +289,11 @@ The exploratory left-tailed permutation test produced a p-value of 0.13, indicat
 
 This simulation study initially investigated whether Stephen Curry exhibited a hot-hand effect during his 2014–15 MVP season. Surprisingly, Curry shot approximately 7.1 percentage points worse after making two consecutive shots than after missing two consecutive shots, leading me to investigate whether this negative difference could indicate a cold-hand effect. The original one-sided test produced a p-value of 0.870, while the exploratory one-sided test produced a p-value of 0.13. Neither test was statistically significant at the 5% level, so I fail to reject the null hypothesis and cannot conclude that Curry's shooting sequences exhibit either a hot-hand or cold-hand effect. However, the analysis does not account for differences in shot difficulty, defensive pressure, or shot selection, which could influence shooting percentages independently of previous outcomes.
 
+During my presentation, a question was raised about
+whether these findings would differ when examining only
+three-point attempts. I explored this question in a
+[follow-up analysis](hothand-threes.qmd).
+
 ## Data Source
 
 Crawles. (n.d.). *Spark NBA Analytics* [GitHub repository].

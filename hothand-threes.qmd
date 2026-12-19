@@ -1,0 +1,165 @@
+---
+title: "The Hot Hand: Three-Point Shooting"
+author: "Matthew Diekmann"
+format:
+  html:
+    code-fold: true
+execute:
+  warning: false
+  message: false
+---
+
+## Introduction
+
+During my presentation on the hot-hand phenomenon,
+a question was raised about whether the results would
+differ if I examined only Stephen Curry's three-point
+attempts during his 2014–15 MVP season.
+
+Since two-point and three-point attempts differ in
+difficulty and shot selection, I wanted to investigate
+whether restricting the analysis to three-pointers would
+provide stronger evidence of a hot-hand effect.
+
+Also, the idea of a "hot hand" in basketball is more applicable to three-pointers, due to the more repetitive nature of the shot. This allows a shooter to find their rhythm and "get hot" from three.
+
+[View the original analysis](hothand.qmd).
+
+## Preparing the Data
+
+```{r}
+library(tidyverse)
+
+threes <- read_csv("2015_curry_shotdata.csv") |>
+  filter(shot_type == "3PT Field Goal") |>
+  arrange(
+    game_date,
+    espn_game_id,
+    period,
+    desc(minutes_remaining),
+    desc(as.numeric(seconds_remaining))
+  )
+```
+
+I filtered the dataset before calculating streaks,
+meaning that previous attempts refer to Curry's previous
+three-point attempts, regardless of whether he attempted
+a two-pointer in between.
+
+## Observed Results
+
+```{r}
+observed <- threes |>
+  group_by(espn_game_id) |>
+  mutate(
+    previous_1 = lag(shot_made_flag),
+    previous_2 = lag(shot_made_flag, 2)
+  ) |>
+  ungroup() |>
+  filter(previous_1 == previous_2) |>
+  mutate(
+    streak = if_else(
+      previous_1 == 1,
+      "After 2 Makes",
+      "After 2 Misses"
+    )
+  ) |>
+  group_by(streak) |>
+  summarize(
+    attempts = n(),
+    shooting_pct = mean(shot_made_flag) * 100,
+    .groups = "drop"
+  )
+
+observed |>
+  knitr::kable(
+    digits = 2,
+    caption = "Three-point shooting percentages following two makes or misses."
+  )
+```
+
+Unlike in my original analysis, Curry shot slightly
+better after two consecutive made three-pointers than
+after two consecutive misses.
+
+## Permutation Test
+
+I repeated the methodology from my original analysis,
+randomly rearranging Curry's three-point shooting outcomes
+within each game.
+
+```{r}
+hot_hand_stat <- function(data) {
+
+  data <- data |>
+    group_by(espn_game_id) |>
+    mutate(
+      previous_1 = lag(shot_made_flag),
+      previous_2 = lag(shot_made_flag, 2)
+    ) |>
+    ungroup()
+
+  after_makes <- data |>
+    filter(previous_1 == 1, previous_2 == 1)
+
+  after_misses <- data |>
+    filter(previous_1 == 0, previous_2 == 0)
+
+  mean(pull(after_makes, shot_made_flag)) -
+    mean(pull(after_misses, shot_made_flag))
+}
+
+simulate_once <- function(data) {
+
+  simulated <- data |>
+    group_by(espn_game_id) |>
+    mutate(
+      shot_made_flag = shot_made_flag[sample.int(n())]
+    ) |>
+    ungroup()
+
+  hot_hand_stat(simulated)
+}
+
+set.seed(47)
+
+simulations <- 1:2000 |>
+  map_dbl(\(i) simulate_once(threes))
+
+observed_stat <- hot_hand_stat(threes)
+
+p_value <- mean(simulations >= observed_stat)
+
+tibble(
+  Statistic = c(
+    "Observed difference (percentage points)",
+    "Hot-hand p-value"
+  ),
+  Value = c(
+    round(observed_stat * 100, 2),
+    round(p_value, 4)
+  )
+) |>
+  knitr::kable()
+```
+
+## Conclusion
+
+Although restricting the analysis to three-pointers
+produced a positive observed difference, the permutation
+test did not provide statistically significant evidence
+of a hot-hand effect.
+
+I found it interesting that the direction of the
+observed difference changed when I focused exclusively
+on three-point attempts. This illustrates how the
+selection of observations can influence the results
+of a statistical analysis.
+
+Because this question arose after completing the original
+analysis, these results should be interpreted as exploratory.
+
+## Data Source
+
+See the [original hot-hand analysis](hothand.qmd)
+for the data source and references.

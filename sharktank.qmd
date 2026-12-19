@@ -17,7 +17,6 @@ execute:
 
 ```{r}
 #| label: setup
-#| include: false
 
 library(tidyverse)
 library(stringr)
@@ -71,7 +70,16 @@ shark_tank |>
   )
 ```
 
-There are 415 pitches across 54 product categories, with an overall deal rate of about 51.6%. The average product description contains roughly 36 words, giving us a reasonable amount of text to work with.
+There are 415 pitches across 54 product categories, with an overall deal rate of about 51.6%. The average product description contains roughly 36 words, giving us a reasonable amount of text to work with. I've displayed some actual observations below:
+
+```{r}
+shark_tank |>
+  select(title, category, description, deal) |>
+  slice_head(n = 5) |>
+  knitr::kable(
+    caption = "Example observations from the Shark Tank dataset."
+  )
+```
 
 ## 1. Which Industries Get the Most Deals?
 
@@ -100,6 +108,8 @@ industry_summary <- shark_tank |>
 #| label: industry-plot
 #| fig-width: 9
 #| fig-height: 6.5
+#| #| fig-cap: "Deal rates by product industry for categories containing at least ten pitches."
+#| fig-alt: "Horizontal bar chart comparing industry deal rates, with Storage and Cleaning Products highest at 71.4% and Professional Services lowest at 20%."
 
 industry_summary |>
   filter(pitches >= 10) |>
@@ -157,29 +167,19 @@ word_summary <- shark_tank |>
   filter(!is.na(description), !is.na(deal)) |>
   mutate(
     technology = str_detect(
-      description,
-      regex("\\b(technology|software|app|digital|device)\\b",
-            ignore_case = TRUE)
+      description, "(?i)\\b(technology|software|app|digital|device)\\b"
     ),
     health = str_detect(
-      description,
-      regex("\\b(health|fitness|medical|wellness)\\b",
-            ignore_case = TRUE)
+      description, "(?i)\\b(health|fitness|medical|wellness)\\b"
     ),
     convenience = str_detect(
-      description,
-      regex("\\b(easy|simple|convenient|portable)\\b",
-            ignore_case = TRUE)
+      description, "(?i)\\b(easy|simple|convenient|portable)\\b"
     ),
     innovation = str_detect(
-      description,
-      regex("\\b(innovative|unique|patented|new)\\b",
-            ignore_case = TRUE)
+      description, "(?i)\\b(innovative|unique|patented|new)\\b"
     ),
     sustainability = str_detect(
-      description,
-      regex("\\b(sustainable|reusable|recycled|eco-friendly)\\b",
-            ignore_case = TRUE)
+      description, "(?i)\\b(sustainable|reusable|recycled|eco-friendly)\\b"
     )
   ) |>
   pivot_longer(
@@ -205,6 +205,8 @@ word_summary <- shark_tank |>
 #| label: language-plot
 #| fig-width: 9
 #| fig-height: 5
+#| #| fig-cap: "Deal rates associated with five product-description themes, compared with the overall deal rate."
+#| fig-alt: "Horizontal bar chart showing convenience as the most successful theme at 71.1%, sustainability as the least successful at 36.8%, and a dashed reference line at the overall deal rate of 51.6%."
 
 word_summary |>
   mutate(
@@ -216,7 +218,7 @@ word_summary |>
   ggplot(aes(x = theme, y = deal_rate)) +
   geom_col(fill = "steelblue", width = 0.7) +
   geom_hline(
-    yintercept = mean(shark_tank$deal, na.rm = TRUE) * 100,
+    yintercept = mean(pull(shark_tank, deal), na.rm = TRUE) * 100,
     linetype = "dashed",
     color = "darkred"
   ) +
@@ -304,18 +306,10 @@ I wanted to see whether one particular word was responsible for this difference,
 convenience_words <- shark_tank |>
   filter(!is.na(description), !is.na(deal)) |>
   mutate(
-    easy = str_detect(
-      description, regex("\\beasy\\b", ignore_case = TRUE)
-    ),
-    simple = str_detect(
-      description, regex("\\bsimple\\b", ignore_case = TRUE)
-    ),
-    convenient = str_detect(
-      description, regex("\\bconvenient\\b", ignore_case = TRUE)
-    ),
-    portable = str_detect(
-      description, regex("\\bportable\\b", ignore_case = TRUE)
-    )
+    easy = str_detect(description, "(?i)\\beasy\\b"),
+    simple = str_detect(description, "(?i)\\bsimple\\b"),
+    convenient = str_detect(description, "(?i)\\bconvenient\\b"),
+    portable = str_detect(description, "(?i)\\bportable\\b")
   ) |>
   pivot_longer(
     cols = c(easy, simple, convenient, portable),
@@ -448,10 +442,17 @@ One possible interpretation is that investors value products that solve clear, e
 
 There are several limitations to keep in mind. The dataset covers only the first six seasons, the industry samples are sometimes small, and the product descriptions aren't necessarily the actual words used by entrepreneurs during their pitches. Additionally, factors like valuation, sales, profitability, and the entrepreneurs themselves likely play major roles in investment decisions.
 
-Ultimately, I think the most interesting takeaway is that a complicated or innovative product isn't necessarily more attractive to investors than a simple one. Sometimes the appeal of a business might come from how clearly it solves a problem. With a little extra research, I found that this idea is reflected among *Shark Tank's* all-time most succesful products. We see simple, effective items such as Scrub Daddy, Bombas socks, and DUDE Wipes.
+Ultimately, I think the most interesting takeaway is that a complicated or innovative product isn't necessarily more attractive to investors than a simple one. Sometimes the appeal of a business might come from how clearly it solves a problem. With a little extra research, I found that this idea is reflected among *Shark Tank's* all-time most successful products. We see simple, effective items such as Scrub Daddy, Bombas socks, and DUDE Wipes.
 
 ## Data Source
 
-The dataset comes from the public GitHub repository [AlfonsoCabello/SharkTank](https://github.com/AlfonsoCabello/SharkTank), specifically the [`shark_tank.csv` file](https://github.com/AlfonsoCabello/SharkTank/blob/main/shark_tank.csv).
+AlfonsoCabello. (n.d.).
+[*SharkTank*](https://github.com/AlfonsoCabello/SharkTank)
+[Data set]. GitHub.
 
-The repository contains structured information about pitches from the first six seasons of the television show *Shark Tank*, including startup descriptions, product categories, deal outcomes, and investment details.
+The dataset contains structured information about pitches from the
+first six seasons of the television show *Shark Tank*, including
+startup descriptions, product categories, deal outcomes, and
+investment details.
+
+[View the original CSV file](https://github.com/AlfonsoCabello/SharkTank/blob/main/shark_tank.csv).

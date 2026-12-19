@@ -5,11 +5,14 @@ about:
   template: jolla
 ---
 
-Hello! I'm Matthew Diekmann, junior math major at Pomona College.
+Hello! I'm Matthew Diekmann, a junior at Pomona College
+majoring in mathematics and minoring in data science.
 
 Welcome to my website!
 
-This website was originally created for my Foundations of Data Science course and includes a variety of projects.
+I'm interested in statistical inference, applied data science,
+and using quantitative methods to explore real-world questions.
+This website showcases a variety of my data science projects.
 
 ## What you'll find here
 

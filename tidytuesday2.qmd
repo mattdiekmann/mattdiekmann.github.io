@@ -35,6 +35,20 @@ team_results <- readr::read_csv(
 public_picks <- readr::read_csv(
   "https://raw.githubusercontent.com/rfordatascience/tidytuesday/main/data/2024/2024-03-26/public-picks.csv"
 )
+
+team_results |>
+  select(TEAM, F4) |>
+  slice_head(n = 5) |>
+  knitr::kable(
+    caption = "Example team-level Final Four data."
+  )
+
+public_picks |>
+  select(TEAM, FINALS) |>
+  slice_head(n = 5) |>
+  knitr::kable(
+    caption = "Example public championship predictions for 2024."
+  )
 ```
 
 ## Which Teams Have Made the Most Final Fours?
@@ -43,6 +57,8 @@ The `F4` variable gives the number of times each program reached the Final Four.
 I looked at the teams with the most Final Four appearances in the dataset.
 
 ```{r}
+#| fig-cap: "The 15 programs with the most Final Four appearances over the period covered by the dataset."
+#| fig-alt: "Horizontal bar chart ranking 15 NCAA men's basketball programs by their number of Final Four appearances."
 top_final_four <- team_results |>
   filter(F4 > 0) |>
   arrange(desc(F4)) |>
@@ -79,6 +95,8 @@ the championship.
 I looked at the 10 teams with the highest championship pick percentages.
 
 ```{r}
+#| fig-cap: "The ten most popular championship selections among public brackets for the 2024 NCAA men's tournament."
+#| fig-alt: "Horizontal bar chart showing championship pick percentages for ten teams, with Connecticut receiving the highest percentage."
 top_public_picks <- public_picks |>
   mutate(
     finals_pct = readr::parse_number(FINALS)
@@ -115,8 +133,8 @@ As a side note, UCONN went on to have one of the most dominant title runs in Mar
 ## Sources
 
 **TidyTuesday:**  
-[TidyTuesday — NCAA Men's March Madness](https://github.com/rfordatascience/tidytuesday/tree/main/data/2024/2024-03-26)
+R4DS Online Learning Community. (2024, March 26).
+[NCAA Men's March Madness](https://github.com/rfordatascience/tidytuesday/tree/main/data/2024/2024-03-26). TidyTuesday. GitHub.
 
 **Original data:**  
-Amin, Nishaan. *March Madness Data*. Kaggle.
-[Original March Madness dataset](https://www.kaggle.com/datasets/nishaanamin/march-madness-data)
+Amin, Nishaan. [*March Madness Data*](https://www.kaggle.com/datasets/nishaanamin/march-madness-data). Kaggle.
